@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação - Erick Marcelo Ales</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    Nome: Erick Marcelo Ales | Nº 07
+</header>
+
+<div class="container">
+    <h1>Desafio de Conhecimentos</h1>
+    <div id="avaliacao"></div>
+    <button onclick="enviarAvaliacao()">Finalizar Prova</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+/* ====== LISTA DE PERGUNTAS ====== */
+const perguntas = [
+    {
+        enunciado: "1) História: Em que ano ocorreu a Proclamação da República no Brasil?",
+        alternativas: [
+            { texto: "1889", correta: true },
+            { texto: "1822", correta: false },
+            { texto: "1922", correta: false },
+            { texto: "1894", correta: false }
+        ]
+    },
+    {
+        enunciado: "2) Matemática: Qual é a raiz quadrada de 144?",
+        alternativas: [
+            { texto: "10", correta: false },
+            { texto: "12", correta: true },
+            { texto: "14", correta: false },
+            { texto: "16", correta: false }
+        ]
+    },
+    {
+        enunciado: "3) Ciências: Qual é o gás essencial para a respiração humana?",
+        alternativas: [
+            { texto: "Gás Carbônico", correta: false },
+            { texto: "Oxigênio", correta: true },
+            { texto: "Hidrogênio", correta: false },
+            { texto: "Nitrogênio", correta: false }
+        ]
+    },
+    {
+        enunciado: "4) Geografia: Qual país tem a maior população do mundo?",
+        alternativas: [
+            { texto: "Estados Unidos", correta: false },
+            { texto: "China", correta: true },
+            { texto: "Índia", correta: false },
+            { texto: "Rússia", correta: false }
+        ]
+    },
+    {
+        enunciado: "5) Português: Qual destas frases está escrita corretamente?",
+        alternativas: [
+            { texto: "Haverão muitas pessoas no evento.", correta: false },
+            { texto: "Haverá muitas pessoas no evento.", correta: true },
+            { texto: "Haverá muitas pessoa no evento.", correta: false },
+            { texto: "Haverão muita pessoas no evento.", correta: false }
+        ]
+    }
+];
+
+/* ====== FUNÇÃO PARA MOSTRAR AS PERGUNTAS ====== */
+function mostraPerguntas() {
+    const area = document.getElementById("avaliacao");
+    perguntas.forEach((pergunta, indice) => {
+        const divPergunta = document.createElement("div");
+        divPergunta.classList.add("pergunta");
+        divPergunta.textContent = pergunta.enunciado;
+        area.appendChild(divPergunta);
+
+        mostraAlternativas(pergunta.alternativas, indice);
+    });
+}
+
+/* ====== FUNÇÃO PARA MOSTRAR ALTERNATIVAS ====== */
+function mostraAlternativas(alternativas, indicePergunta) {
+    const area = document.getElementById("avaliacao");
+    const divAlternativas = document.createElement("div");
+    divAlternativas.classList.add("alternativas");
+
+    alternativas.forEach((alt) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "pergunta" + indicePergunta;
+        input.value = alt.correta;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + alt.texto));
+        divAlternativas.appendChild(label);
+    });
+
+    area.appendChild(divAlternativas);
+}
+
+/* ====== FUNÇÃO PARA ENVIAR A AVALIAÇÃO ====== */
+function enviarAvaliacao() {
+    let pontos = 0;
+    perguntas.forEach((pergunta, indice) => {
+        const selecionada = document.querySelector(`input[name="pergunta${indice}"]:checked`);
+        if (selecionada && selecionada.value === "true") {
+            pontos++;
+        }
+    });
+
+    const resultado = document.getElementById("resultado");
+    resultado.textContent = `Você acertou ${pontos} de ${perguntas.length} perguntas.`;
+
+    if (pontos === perguntas.length) {
+        resultado.textContent += " 🏆 Parabéns, nota máxima!";
+    } else if (pontos >= 3) {
+        resultado.textContent += " 👍 Muito bom!";
+    } else {
+        resultado.textContent += " 📖 Continue praticando!";
+    }
+}
+
+/* ====== CHAMADA INICIAL ====== */
+mostraPerguntas();
+</script>
+
+</body>
+</html>
